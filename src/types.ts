@@ -15,6 +15,22 @@ export interface RequirementResponse {
   requirement: Record;
 }
 
+export interface IdeaRecord {
+  name: string;
+  referenceNum: string;
+  votes: number;
+  numEndorsements: number;
+  score: number | null;
+  createdAt: string;
+  updatedAt: string;
+  workflowStatus: { name: string };
+  description: { markdownBody: string };
+}
+
+export interface IdeaResponse {
+  idea: IdeaRecord;
+}
+
 export interface PageResponse {
   page: {
     name: string;
@@ -34,6 +50,7 @@ export interface PageResponse {
 export const FEATURE_REF_REGEX = /^([A-Z][A-Z0-9]*)-(\d+)$/;
 export const REQUIREMENT_REF_REGEX = /^([A-Z][A-Z0-9]*)-(\d+)-(\d+)$/;
 export const NOTE_REF_REGEX = /^([A-Z][A-Z0-9]*)-N-(\d+)$/;
+export const IDEA_REF_REGEX = /^([A-Z][A-Z0-9]*)-I-(\d+)$/;
 
 export interface SearchNode {
   name: string | null;

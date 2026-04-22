@@ -39,6 +39,26 @@ export const getRequirementQuery = `
   }
 `;
 
+export const getIdeaQuery = `
+  query GetIdea($id: ID!) {
+    idea(id: $id) {
+      name
+      referenceNum
+      votes
+      numEndorsements
+      score
+      createdAt
+      updatedAt
+      workflowStatus {
+        name
+      }
+      description {
+        markdownBody
+      }
+    }
+  }
+`;
+
 export const searchDocumentsQuery = `
   query SearchDocuments($query: String!, $searchableType: [String!]!) {
     searchDocuments(filters: {query: $query, searchableType: $searchableType}) {
