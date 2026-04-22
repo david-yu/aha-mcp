@@ -15,6 +15,20 @@ export interface RequirementResponse {
   requirement: Record;
 }
 
+export interface IdeaComment {
+  id: string;
+  body: string;
+  createdAt: string;
+  user: { name: string; email: string } | null;
+}
+
+export interface IdeaTag {
+  id: string;
+  name: string;
+  color: number | null;
+  tagType: string | null;
+}
+
 export interface IdeaRecord {
   name: string;
   referenceNum: string;
@@ -25,6 +39,10 @@ export interface IdeaRecord {
   updatedAt: string;
   workflowStatus: { name: string };
   description: { markdownBody: string };
+  commentsCount: number;
+  portalCommentsCount: number | null;
+  comments: IdeaComment[];
+  tags: IdeaTag[];
 }
 
 export interface IdeaResponse {

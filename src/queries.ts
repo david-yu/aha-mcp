@@ -55,6 +55,23 @@ export const getIdeaQuery = `
       description {
         markdownBody
       }
+      commentsCount
+      portalCommentsCount
+      comments {
+        id
+        body
+        createdAt
+        user {
+          name
+          email
+        }
+      }
+      tags {
+        id
+        name
+        color
+        tagType
+      }
     }
   }
 `;
