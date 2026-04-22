@@ -62,14 +62,15 @@ class AhaMcp {
       tools: [
         {
           name: "get_record",
-          description: "Get an Aha! feature or requirement by reference number",
+          description:
+            "Get an Aha! feature, requirement, or idea by reference number. Ideas return name, referenceNum, votes, numEndorsements, score, workflowStatus, description, timestamps, commentsCount, portalCommentsCount, comments (internal Aha comments with author), and tags. Note: portal comments (submitted by customers through the ideas portal) are only reported as a count; the GraphQL schema does not expose their bodies.",
           inputSchema: {
             type: "object",
             properties: {
               reference: {
                 type: "string",
                 description:
-                  "Reference number (e.g., DEVELOP-123 or ADT-123-1)",
+                  "Reference number (e.g., DEVELOP-123, ADT-123-1, or ABC-I-123)",
               },
             },
             required: ["reference"],

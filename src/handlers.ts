@@ -4,15 +4,19 @@ import {
   FEATURE_REF_REGEX,
   REQUIREMENT_REF_REGEX,
   NOTE_REF_REGEX,
+  IDEA_REF_REGEX,
   Record,
+  IdeaRecord,
   FeatureResponse,
   RequirementResponse,
+  IdeaResponse,
   PageResponse,
   SearchResponse,
 } from "./types.js";
 import {
   getFeatureQuery,
   getRequirementQuery,
+  getIdeaQuery,
   getPageQuery,
   searchDocumentsQuery,
 } from "./queries.js";
@@ -31,9 +35,14 @@ export class Handlers {
     }
 
     try {
-      let result: Record | undefined;
+      let result: Record | IdeaRecord | undefined;
 
-      if (FEATURE_REF_REGEX.test(reference)) {
+      if (IDEA_REF_REGEX.test(reference)) {
+        const data = await this.client.request<IdeaResponse>(getIdeaQuery, {
+          id: reference,
+        });
+        result = data.idea;
+      } else if (FEATURE_REF_REGEX.test(reference)) {
         const data = await this.client.request<FeatureResponse>(
           getFeatureQuery,
           {
@@ -50,7 +59,7 @@ export class Handlers {
       } else {
         throw new McpError(
           ErrorCode.InvalidParams,
-          "Invalid reference number format. Expected DEVELOP-123 or ADT-123-1"
+          "Invalid reference number format. Expected DEVELOP-123, ADT-123-1, or ABC-I-123"
         );
       }
 
